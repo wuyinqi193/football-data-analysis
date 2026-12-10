@@ -61,4 +61,76 @@ def plot_xgd(summary):
     plt.savefig("charts/xgd_ranking.png")
     plt.close()
 
+def plot_goals_conceded(defensive_table):
+    data = defensive_table.sort_values(
+        by="Goals_Conceded",
+        ascending=True
+    )
+
+    plt.figure(figsize=(12, 8))
+
+    bars = plt.barh(
+        data["Team"],
+        data["Goals_Conceded"]
+    )
+
+    plt.gca().invert_yaxis()
+
+    plt.title(
+        "Premier League Goals Conceded Ranking",
+        fontsize=16
+    )
+
+    plt.xlabel("Goals Conceded", fontsize=12)
+    plt.ylabel("Team", fontsize=12)
+
+    plt.bar_label(bars, padding=4)
+
+    plt.tight_layout()
+
+    plt.savefig(
+        "charts/goals_conceded_ranking.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+
+    plt.close()
+
+    print("Goals conceded chart saved successfully!")
+
+def plot_clean_sheets(defensive_table):
+     data = defensive_table.sort_values(
+        by="Clean_Sheets",
+        ascending=False
+    )
+
+     plt.figure(figsize=(12, 8))
+
+     bars = plt.barh(
+        data["Team"],
+        data["Clean_Sheets"]
+    )
+
+     plt.gca().invert_yaxis()
+
+     plt.title(
+        "Premier League Clean Sheets Ranking",
+        fontsize=16
+    )
+
+     plt.xlabel("Clean Sheets", fontsize=12)
+     plt.ylabel("Team", fontsize=12)
+ 
+     plt.bar_label(bars, padding=4)
+
+     plt.tight_layout()
+
+     plt.savefig(
+        "charts/clean_sheets_ranking.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+
+     plt.close()
+
 

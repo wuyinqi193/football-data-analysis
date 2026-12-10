@@ -3,8 +3,9 @@ from load_data import load_matches
 from clean_data import clean_matches
 from standings import calculate_standings
 from xg_analysis import calculate_team_xg
-from visualize import (plot_team_goals, plot_actual_vs_xg, plot_xgd)
+from visualize import (plot_team_goals, plot_actual_vs_xg, plot_xgd, plot_goals_conceded, plot_clean_sheets)
 from metrics import (calculate_shot_accuracy, calculate_goals_per_match)
+from defensive_analysis import calculate_defensive_stats
 
 def main():
     print("Loading match data...")
@@ -69,6 +70,10 @@ def main():
     )
     print("Team goals calculated successfully!")
 
+    print("\nDefensive Performance Analysis:")
+    defensive_table=calculate_defensive_stats(df)
+    print(defensive_table.to_string(index=False))
+
     print("\nExpected Goals Analysis:")
     xg_table=calculate_team_xg(df)
     print(xg_table.to_string(index=False))
@@ -77,6 +82,8 @@ def main():
     plot_team_goals(team_goals)
     plot_actual_vs_xg(xg_table)
     plot_xgd(xg_table)
+    plot_goals_conceded(defensive_table)
+    plot_clean_sheets(defensive_table)
     print("\nAll analyses completed successfully!")
     print("Charts saved in the charts folder.")
 
