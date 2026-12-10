@@ -1,24 +1,24 @@
 Premier League Football Data Analysis
 
-A Python-based football analytics project using Pandas and Matplotlib to explore team performance, attacking efficiency, defensive strength and Expected Goals (xG) in the English Premier League.
+A Python-based football analytics project using Pandas and Matplotlib to analyse Premier League team performance, attacking efficiency, defensive strength and Expected Goals (xG).
 
 1. Project Overview
 
 Football is more than just scoring goals. Behind every match, a large amount of statistical information can help us understand team performance, attacking strategies, defensive effectiveness and match outcomes.
 
-This project applies Python and data analysis techniques to explore English Premier League match data and identify meaningful patterns in team performance.
+This project applies Python and data analysis techniques to explore English Premier League match data from the 2026/27 season.
 
-Rather than focusing solely on traditional league standings, the project incorporates additional performance indicators, including shot accuracy, goals per match, Expected Goals (xG), Expected Goals Against (xGA) and Expected Goal Difference (xGD).
+Rather than focusing solely on traditional league standings, the project incorporates a wider range of performance indicators, including shot accuracy, goals per match, Expected Goals (xG), Expected Goals Against (xGA), Expected Goal Difference (xGD), goals conceded and clean sheets.
 
-By combining statistical analysis and data visualization, the project aims to provide a more comprehensive understanding of football performance and demonstrate how data can support football-related analysis.
+By combining statistical analysis and data visualization, this project aims to provide a more comprehensive understanding of football performance and investigate the relationship between attacking and defensive effectiveness.
 
 2. Research Questions
 
-This project is designed to investigate the following questions:
+This project focuses on the following research questions:
 
 Which teams demonstrate the strongest overall performance?
 
-Which teams are the most effective in converting attacking opportunities into goals?
+Which teams are the most effective in their attacking performance?
 
 Which teams create the highest quality scoring opportunities?
 
@@ -26,23 +26,19 @@ Which teams demonstrate the strongest defensive performance?
 
 How do actual goals compare with Expected Goals (xG)?
 
+How do goals conceded and clean sheets reflect defensive strength?
+
 What can Expected Goal Difference (xGD) reveal about team performance beyond traditional league standings?
 
-Further analysis will explore the relationship between home advantage, match outcomes, attacking statistics and league points.
+Further analysis will explore the relationships between attacking statistics, defensive indicators and league performance.
 
 3. Dataset
 
-The project uses English Premier League match data from the 2025/26 season.
+The project uses English Premier League match data from the 2026/27 season.
 
 Data Source: Football-Data.co.uk
 
-The current dataset contains:
-
-110 football matches.
-
-20 Premier League teams.
-
-114 available data columns.
+The dataset contains match results, team statistics, shooting information and Expected Goals data.
 
 Key Variables
 
@@ -98,13 +94,13 @@ AxG
 
 Away Expected Goals
 
-The original dataset also contains additional match statistics and betting-related variables.
+Additional variables are available in the original dataset and may be incorporated into future analysis.
 
-Only the relevant variables are selected for the current analysis.
+Data Coverage: 2026/27 Premier League season.
+
+Last Updated: Based on the latest match date available in the downloaded dataset.
 
 4. Technologies and Tools
-
-The project uses the following technologies:
 
 Technology
 
@@ -144,13 +140,16 @@ football-data-analysis/
 ├── charts/
 │   ├── team_goals.png
 │   ├── actual_vs_xg.png
-│   └── xgd_ranking.png
+│   ├── xgd_ranking.png
+│   ├── goals_conceded_ranking.png
+│   └── clean_sheets_ranking.png
 │
 ├── load_data.py
 ├── clean_data.py
 ├── standings.py
 ├── metrics.py
 ├── xg_analysis.py
+├── defensive_analysis.py
 ├── visualize.py
 ├── main.py
 │
@@ -184,17 +183,21 @@ xg_analysis.py
 
 Performs team-level Expected Goals analysis.
 
+defensive_analysis.py
+
+Calculates defensive performance indicators, including goals conceded, clean sheets and xGA.
+
 visualize.py
 
-Generates data visualizations using Matplotlib.
+Generates statistical charts using Matplotlib.
 
 main.py
 
-Integrates all modules into a single analysis pipeline.
+Integrates all modules and runs the complete analysis pipeline.
 
 6. Data Analysis and Methodology
 
-The analysis consists of several main components.
+The project is divided into four main analytical components.
 
 6.1 Data Cleaning and Preprocessing
 
@@ -202,17 +205,17 @@ The original CSV dataset is loaded and prepared using Pandas.
 
 Key procedures include:
 
-Inspecting the dataset structure and column names.
+Inspecting dataset structure and column names.
 
-Checking and converting numerical variables.
+Checking numerical data types.
 
-Handling missing numerical values in the xG analysis.
+Handling missing values in relevant statistical variables.
 
-Preparing the relevant variables for statistical calculations.
+Preparing match statistics for further analysis.
 
 6.2 Premier League Standings
 
-The program automatically calculates the league table based on match results.
+The program automatically calculates league standings based on match results.
 
 The standings include:
 
@@ -254,13 +257,13 @@ Goal Difference
 
 This provides a traditional measure of overall team performance.
 
-6.3 Team Performance Metrics
+6.3 Attacking Performance Analysis
 
-Two additional indicators are calculated to evaluate attacking performance.
+Several indicators are calculated to evaluate attacking performance.
 
 Shot Accuracy
 
-Measures the proportion of total shots that are on target.
+Measures the percentage of total shots that are on target.
 
 [
 Shot\ Accuracy =
@@ -282,7 +285,7 @@ These indicators help compare shooting accuracy and attacking output across team
 
 Expected Goals (xG) is used to evaluate the quality of scoring opportunities created by a team.
 
-The project uses the xG values available in the original dataset to investigate attacking and defensive performance.
+The project uses the xG values provided in the original dataset to analyse attacking and defensive performance.
 
 The following indicators are calculated:
 
@@ -330,17 +333,87 @@ Goals\ minus\ xG=Actual\ Goals-xG
 
 A positive value indicates that a team has scored more goals than expected, while a negative value indicates that it has scored fewer goals than expected.
 
-Together, these indicators provide a deeper perspective on attacking efficiency and defensive performance beyond actual match results.
+These indicators provide a deeper perspective on attacking output and the quality of scoring opportunities.
+
+6.5 Defensive Performance Analysis
+
+A dedicated defensive analysis module evaluates how effectively teams prevent opponents from scoring.
+
+The project calculates the following indicators:
+
+Indicator
+
+Description
+
+Goals Conceded
+
+Total goals conceded
+
+Shots Faced
+
+Total shots faced from opponents
+
+Shots on Target Faced
+
+Total opponent shots on target
+
+Clean Sheets
+
+Number of matches without conceding a goal
+
+GA per Match
+
+Average goals conceded per match
+
+Clean Sheet Rate
+
+Percentage of matches without conceding
+
+xGA
+
+Total Expected Goals Against
+
+xGA per Match
+
+Average Expected Goals Against per match
+
+Goals Conceded minus xGA
+
+Difference between actual and expected goals conceded
+
+Goals Conceded per Match
+
+[
+GA\ per\ Match =
+\frac{Goals\ Conceded}{Matches\ Played}
+]
+
+Clean Sheet Rate
+
+[
+Clean\ Sheet\ Rate =
+\frac{Clean\ Sheets}{Matches\ Played}\times100
+]
+
+Goals Conceded minus xGA
+
+[
+Goals\ Conceded\ minus\ xGA=GA-xGA
+]
+
+A positive value indicates that a team has conceded more goals than expected, while a negative value indicates that it has conceded fewer goals than expected.
+
+Combining actual defensive outcomes with xGA provides a more comprehensive perspective on defensive performance.
 
 7. Data Visualization
 
-The project currently generates three main visualizations.
+The project currently generates five visualizations using Matplotlib.
 
-7.1 Premier League Goals by Team
+7.1 Goals Scored by Team
 
 File: charts/team_goals.png
 
-Displays the total goals scored by each team, allowing comparisons of attacking output.
+Displays the total goals scored by each team, allowing comparisons of attacking output across the league.
 
 7.2 Actual Goals vs Expected Goals
 
@@ -358,27 +431,43 @@ Ranks teams according to their Expected Goal Difference (xGD).
 
 Positive and negative values illustrate differences between the expected goals created and conceded by each team.
 
-8. Key Findings and Preliminary Observations
+7.4 Goals Conceded Ranking
 
-Based on the current dataset of 110 matches, several interesting observations can be identified.
+File: charts/goals_conceded_ranking.png
 
-Manchester City records the highest xGD (+9.02), indicating a strong balance between creating scoring opportunities and limiting opponents.
+Ranks teams according to their total goals conceded.
 
-Arsenal has the lowest xGA (9.29), suggesting strong defensive performance in the current sample.
+Teams with fewer goals conceded are positioned higher, providing a straightforward comparison of defensive results.
 
-Brighton records the highest actual goals total (26) and the highest goals per match (2.36).
+7.5 Clean Sheets Ranking
 
-Chelsea achieves the highest shot accuracy (40.00%) among the teams in the current dataset.
+File: charts/clean_sheets_ranking.png
 
-Brighton and Chelsea both score considerably more goals than their respective xG values, indicating above-expected scoring output during the observed matches.
+Compares the number of clean sheets achieved by each team.
 
-These observations are descriptive and reflect the current sample only. They should not be interpreted as definitive measures of long-term team quality.
+This visualization highlights teams that have been more successful in preventing opponents from scoring.
+
+8. Key Findings
+
+The project generates team-level statistics that can be used to identify differences in attacking and defensive performance.
+
+The analysis focuses on several important areas:
+
+Attacking Performance: Comparing goals scored, shot accuracy and Expected Goals.
+
+Defensive Performance: Evaluating goals conceded, clean sheets and Expected Goals Against.
+
+Overall Performance: Comparing traditional league standings with advanced performance indicators.
+
+Actual vs Expected Performance: Identifying differences between actual match outcomes and expected scoring opportunities.
+
+Specific statistical findings will be updated as the 2026/27 season progresses and new match data becomes available.
 
 9. Limitations
 
 Several limitations should be considered when interpreting the results:
 
-The current dataset contains only 110 matches and does not represent a complete Premier League season.
+The analysis is based on the matches available in the downloaded dataset and does not necessarily represent a complete season.
 
 Expected Goals values depend on the estimates provided by the original data source.
 
@@ -388,21 +477,23 @@ Statistical relationships do not necessarily imply causal relationships.
 
 Factors such as injuries, player availability, tactical changes and opposition strength are not fully captured by the current analysis.
 
+Defensive indicators such as clean sheets and goals conceded do not independently measure every aspect of defensive quality.
+
 10. Future Improvements
 
 Several extensions could further develop this project.
 
 Short-term Improvements
 
-Expand the dataset to cover a complete Premier League season.
+Continue updating the dataset as new Premier League matches become available.
 
 Analyse home and away performance separately.
 
-Investigate the relationship between goals scored, shots and league points.
+Investigate relationships between goals, shots, defensive statistics and league points.
 
 Introduce correlation analysis to explore relationships between performance indicators.
 
-Improve the visual presentation of existing statistical charts.
+Improve the visual presentation of statistical charts.
 
 Long-term Developments
 
@@ -420,7 +511,7 @@ Incorporate spatial football data to investigate player positioning, movement pa
 
 Step 1: Clone the Repository
 
-git clone <your-github-repository-url>
+git clone https://github.com/wuyinqi193/football-data-analysis.git
 
 Step 2: Navigate to the Project Directory
 
@@ -432,9 +523,11 @@ pip install -r requirements.txt
 
 Step 4: Prepare the Dataset
 
-Place the match dataset inside the data/ directory and name it:
+Place the Premier League CSV dataset inside the data/ directory and name it:
 
 matches.csv
+
+The dataset should contain the relevant match results and statistical variables required by the analysis modules.
 
 Step 5: Run the Analysis
 
@@ -448,11 +541,13 @@ Cleans and prepares the data.
 
 Calculates Premier League standings.
 
-Computes team performance metrics.
+Computes team attacking performance metrics.
 
 Performs Expected Goals analysis.
 
-Generates three visualization charts.
+Calculates defensive performance indicators.
+
+Generates five visualization charts.
 
 The resulting charts are saved in the charts/ directory.
 
@@ -462,8 +557,12 @@ Personal Data Science Project
 
 Developed as part of an ongoing learning journey in Artificial Intelligence, Data Science and Football Analytics.
 
-Technical Skills: Python | Pandas | Data Analysis | Statistics | Matplotlib | Data Visualization
+Technical Skills: Python | Pandas | Statistics | Data Analysis | Matplotlib | Data Visualization
 
-Project Version: 1.0
+Project: Premier League Football Data Analysis
+
+Version: 2.0
+
+Season: 2026/27
 
 Development Status: Core Analysis and Visualization Completed
